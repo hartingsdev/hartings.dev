@@ -1,16 +1,15 @@
 ---
-// Large project. The default slot sits between the text and the role list.
+// Large project on the projects page.
 import Tags from './Tags.astro';
 import type { Project } from '../data/site';
 
 interface Props { project: Project; /** Show the first role large and the rest in a row. */ featureFirst?: boolean }
 const { project: p, featureFirst = false } = Astro.props;
 ---
-<article>
+<article id={p.id}>
   <p class="where">{p.where}</p>
-  <h3>{p.title}</h3>
+  <h2>{p.title}</h2>
   <p class="text">{p.text}</p>
-  <slot />
   <dl class:list={[featureFirst && 'feature']}>
     {p.roles.map((r) => <div><dt>{r.title}</dt><dd>{r.text}</dd></div>)}
   </dl>
@@ -18,10 +17,9 @@ const { project: p, featureFirst = false } = Astro.props;
 </article>
 
 <style>
-  article { margin: 2.5rem 0 3.5rem; }
-  article + article { padding-top: 3rem; border-top: 1px solid var(--line); }
+  article { padding-block: 3rem; border-top: 1px solid var(--line); }
   .where, dd { color: var(--dim); }
-  h3 { max-width: 20em; margin: .5rem 0 1.1rem; font-size: clamp(1.9rem, 4.2vw, 3.3rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.06; }
+  h2 { max-width: 20em; margin: .4rem 0 1rem; font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.06; }
   .text { max-width: 44rem; font-size: 1.15rem; line-height: 1.6; }
   dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 4rem; margin: 2.5rem 0 2rem; }
   dt { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }

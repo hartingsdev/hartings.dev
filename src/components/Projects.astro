@@ -1,0 +1,36 @@
+---
+// Projects page with all details, rendered once per language. The home page only shows the short version.
+import Layout from '../layouts/Layout.astro';
+import ProjectBlock from './ProjectBlock.astro';
+import Tags from './Tags.astro';
+import type { Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = site[lang].projectsPage;
+---
+<Layout title={t.heading} description={t.description} lang={lang} page="projects">
+  <main class="wrap">
+    <h1>{t.heading}</h1>
+    <p class="lede">{t.intro}</p>
+    {t.large.map((p, i) => <ProjectBlock project={p} featureFirst={i === 1} />)}
+    {t.small.map((p) => (
+      <article class="small">
+        <div><h2>{p.title}</h2><p class="where">{p.where}</p></div>
+        <div><p>{p.text}</p><Tags tags={p.tags} /></div>
+      </article>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  main { padding-block: clamp(2.5rem, 8vh, 5rem) 4rem; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .lede { margin-bottom: 3rem; }
+  .small { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .8rem 2.5rem; padding: 1.8rem 0; border-top: 1px solid var(--line); line-height: 1.65; }
+  .small h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .small :global(.tags) { margin-top: .8rem; }
+  .where { margin-top: .35rem; color: var(--dim); }
+  @media (max-width: 720px) { .small { grid-template-columns: minmax(0, 1fr); } }
+</style>

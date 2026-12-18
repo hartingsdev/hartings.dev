@@ -3,7 +3,6 @@ const HOST = 'hartings.dev';
 const MOVED = {
   // Pages of the old site, now sections of the home page.
   '/about': '/#career',
-  '/projects': '/#projects',
   '/contact': '/#contact',
   // Addresses from before English became the default language.
   '/en': '/',

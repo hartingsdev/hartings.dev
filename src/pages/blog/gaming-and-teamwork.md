@@ -35,7 +35,7 @@ The same applies in development teams. Someone jumping into a module that isn't 
 
 Every competitive player knows tilt: the mental state after something goes badly wrong where your decision-making degrades and you start making the problem worse. One bad teamfight becomes two. Two becomes a lost game. The frustration compounds, and the reaction to it determines what happens next.
 
-In team projects, the equivalent shows up when a deadline slips, a critical bug lands in production, or a sprint goes sideways. How the team responds — whether they stay analytical or start making rushed decisions — matters more than the original problem. I won't claim I've solved tilt, but years of competitive gaming have made me better at recognising it early and knowing how to reset — whether that's stepping back for a moment, changing approach, or just acknowledging that the current direction isn't working.
+In team projects, the equivalent shows up when a deadline slips, a critical bug lands in production, or a sprint goes sideways. How the team responds — whether they stay analytical or start making rushed decisions — matters more than the original problem. I won't claim I've solved tilt, but years of competitive gaming have made me better at recognizing it early and knowing how to reset — whether that's stepping back for a moment, changing approach, or just acknowledging that the current direction isn't working.
 
 ## Mistakes happen — what matters is what you do with them
 

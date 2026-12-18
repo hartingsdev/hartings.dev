@@ -14,10 +14,11 @@ Astro 7 runs `astro dev` in the background when an agent starts it. Use your own
 
 ## Structure
 
-- `src/data/site.ts`: all home page content in German and English. Both languages share one type, so a missing translation is a type error.
+- `src/data/site.ts`: all content of the home and projects pages in German and English. Both languages share one type, so a missing translation is a type error.
 - `src/data/posts.ts`: list of blog posts, read from the Markdown files. `format.ts` holds the date format.
 - `src/i18n.ts`: routes per language, section anchors, interface texts.
-- `src/components/Home.astro`: the one-page site, used by `src/pages/index.astro` (English, the default) and `src/pages/de/index.astro`.
+- `src/components/Home.astro`: the home page, used by `src/pages/index.astro` (English, the default) and `src/pages/de/index.astro`. Short on purpose: two projects as teasers.
+- `src/components/Projects.astro`: all project details, used by `src/pages/projects.astro` and `src/pages/de/projekte.astro`. Details belong here, not on the home page.
 - `src/components/`: `Hero` (rotating statements with sketch), `MigrationChart`, `AiReview` (AI suggestion with Robert's correction, a made-up example), `ProjectBlock`, `CareerLog`, `CvDownload`, `KeepPosition` (reading position across a language switch, needs the same headings in both languages), `AskAi`, `Header`, `Footer`.
 - `src/styles/global.css`: fonts, colour tokens, base styles, text styles for blog and legal pages. Everything else is scoped in its component.
 - `worker/index.js`: canonical host and HTTPS, redirects of old pages, unknown pages to the home page.
@@ -26,11 +27,12 @@ Astro 7 runs `astro dev` in the background when an agent starts it. Use your own
 ## Rules
 
 - **No invented content.** Statements about Robert, projects, customers or numbers must be confirmed by him. Customers stay anonymous, also in commit messages.
+- **English** is American ("modernize", "toward") and written as English, not translated from the German word by word.
 - **Keep in step:** a content change in `site.ts` usually affects both languages and `public/llms.txt`.
-- **Colours** only through the tokens in `global.css`. They use `light-dark()`; check both modes. The highlighter colour `--mark` is a background, never text on a light background. Use `--accent` for lines and small marks.
+- **Colours** only through the tokens in `global.css`. They use `light-dark()`; check both modes. Light is paper, dark is ink blue; the highlighter is the same in both. The highlighter colour `--mark` is a background, never text on a light background. Use `--accent` for lines and small marks.
 - **Motion** needs a reason, must respect `prefers-reduced-motion`, and anything that moves by itself needs a way to pause it.
 - **Selectors in scripts** must start at the component's own root (`.hero .claim`, not `.claim`). Styles are scoped, `document.querySelector` is not.
-- **Privacy policy** (`datenschutz.astro` and `en/privacy.astro`) must match what the site loads and stores. Update both when adding a service.
+- **Privacy policy** (`de/datenschutz.astro` and `privacy.astro`) must match what the site loads and stores. Update both when adding a service.
 - New pages in both languages go into `routes` in `src/i18n.ts`; hreflang, language switch and sitemap follow from there.
 
 ## Blog

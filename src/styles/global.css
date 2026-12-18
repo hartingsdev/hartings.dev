@@ -51,7 +51,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Colour tokens. Light follows paper and highlighter, dark keeps the same highlighter. */
+/* Colour tokens. Light is paper, dark is ink, both with the same highlighter. */
 :root {
   color-scheme: light dark;
   --mark: #e8ff5a;
@@ -61,14 +61,14 @@
 }
 @supports (color: light-dark(#000, #fff)) {
   :root {
-    --bg: light-dark(#e8e4d9, #0c0c0e);
+    --bg: light-dark(#e8e4d9, #1b2436);
     --fg: light-dark(#0c0c0e, #e8e4d9);
-    --dim: light-dark(#4a463e, #a29e94);
-    --line: light-dark(#cbc5b6, #26262c);
-    --surface: light-dark(#f3f0e8, #111114);
+    --dim: light-dark(#4a463e, #aab2c2);
+    --line: light-dark(#cbc5b6, #35415a);
+    --surface: light-dark(#f3f0e8, #232e43);
     --accent: light-dark(#0c0c0e, #e8ff5a);
-    --old: light-dark(#b3ac9b, #3a3a42);
-    --logo-line: light-dark(#0c0c0e, #26262c);
+    --old: light-dark(#b3ac9b, #52607c);
+    --logo-line: light-dark(#0c0c0e, #35415a);
     --button-mark: light-dark(#e8ff5a, #0c0c0e);
   }
 }

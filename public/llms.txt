@@ -1,13 +1,13 @@
 # Robert Hartings
 
-> Senior Engineer at itestra GmbH, Germany; software developer and consultant. Replaces legacy systems while the business keeps running and solves customers' problems with whatever fits the task: code in different languages, existing tools or AI. German site: https://hartings.dev, English: https://hartings.dev/en
+> Senior Engineer at itestra GmbH, Germany; software developer and consultant. Replaces legacy systems while the business keeps running and solves problems for customers with whatever fits: code, existing tools or AI. English site: https://hartings.dev, German: https://hartings.dev/de
 
-## Main work: modernising legacy systems
+## Main work: replacing legacy systems
 
-- At itestra full-time since July 2024, after an internship and a working student job; Senior Engineer since July 2026
-- Turns monolithic legacy systems into separate services for enterprise customers, step by step instead of in one big bang, so customers benefit early and the business keeps running
-- Each business process moves completely, from the database to the user interface; the old system keeps running in the meantime and both are kept in sync
-- Responsible for core business logic: works out with the customer how things should work and makes sure the system does exactly that
+- At itestra full-time since July 2024, after an internship and a student job there; Senior Engineer since July 2026
+- Turns monolithic legacy systems into separate services for enterprise customers, one piece at a time, so customers see results early and the business keeps running
+- Each business process moves over completely, from the database to the user interface; the old system keeps running in the meantime and both are kept in sync
+- Responsible for core business logic: talks to the customer about what they need and makes sure the system does it
 - Full-stack, with APIs that AI can use too
 - Sets direction for colleagues and decides in reviews what goes into the system
 - Advises the customer directly, suggests improvements and builds them; helps in production support
@@ -23,7 +23,7 @@
 ## Smaller projects
 
 - CTF Lab Platform (Bachelor's thesis): platform for attack-defense hacking competitions in an IT security course; FastAPI, Vue 3, TypeScript, Redis, SQL
-- brAInstorm (itestra Coding Camp 2022, team of seven): brainstorming board that groups contributions by meaning; Flask, Vue.js, machine learning
+- brAInstorm (itestra Coding Camp 2022, team of seven): brainstorming board that groups ideas by meaning; Flask, Vue.js, machine learning
 
 ## Working with AI
 
@@ -38,6 +38,7 @@
 
 ## Links
 
+- Projects in detail: https://hartings.dev/projects
 - Blog (English): https://hartings.dev/blog
 - GitHub: https://github.com/hartingsdev
 - LinkedIn: https://linkedin.com/in/robert-hartings/

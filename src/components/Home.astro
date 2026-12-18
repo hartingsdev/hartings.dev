@@ -7,15 +7,15 @@ import CvDownload from './CvDownload.astro';
 import Hero from './Hero.astro';
 import MigrationChart from './MigrationChart.astro';
 import PostList from './PostList.astro';
-import ProjectBlock from './ProjectBlock.astro';
-import Tags from './Tags.astro';
-import { anchors, ui, type Lang } from '../i18n';
+import { anchors, routes, ui, type Lang } from '../i18n';
 import { email, site, socials } from '../data/site';
 import { posts } from '../data/posts';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = site[lang];
+const details = routes.projects[lang];
+const { lead, retailer } = t.projects;
 ---
 <Layout title={t.title} description={t.description} lang={lang} page="home">
   <main>
@@ -24,14 +24,20 @@ const t = site[lang];
     <section id={anchors.projects[lang]} class="section wrap">
       <h2>{t.projects.heading}</h2>
       <p class="lede">{t.projects.thread}</p>
-      <ProjectBlock project={t.projects.lead}><MigrationChart lang={lang} /></ProjectBlock>
-      <ProjectBlock project={t.projects.retailer} featureFirst />
-      {t.projects.small.map((p) => (
-        <article class="small">
-          <div><h3>{p.title}</h3><p class="where">{p.where}</p></div>
-          <div><p>{p.text}</p><Tags tags={p.tags} /></div>
-        </article>
-      ))}
+      <article>
+        <p class="where">{lead.where}</p>
+        <h3>{lead.title}</h3>
+        <p class="text">{lead.text}</p>
+        <MigrationChart lang={lang} />
+        <p class="more"><a href={`${details}#itestra`}>{lead.more}</a></p>
+      </article>
+      <article>
+        <p class="where">{retailer.where}</p>
+        <h3>{retailer.title}</h3>
+        <p class="text">{retailer.text}</p>
+        <p class="more"><a href={`${details}#retailer`}>{retailer.more}</a></p>
+      </article>
+      <p class="more all"><a href={details}>{t.projects.all}</a></p>
     </section>
 
     <section id={anchors.career[lang]} class="section wrap career">
@@ -44,18 +50,17 @@ const t = site[lang];
       <p class="lede">{t.ai.lead}</p>
       <div class="ai">
         <AiReview lang={lang} />
-        <dl>
-          {t.ai.rows.map((r) => (
-            <div><dt>{r.title}</dt><dd>{r.text}{r.link && <Fragment> <a href={r.link.href} hreflang="en" lang="en">{r.link.label}</a></Fragment>}</dd></div>
-          ))}
-        </dl>
+        <div>
+          <dl>{t.ai.rows.map((r) => <div><dt>{r.title}</dt><dd>{r.text}</dd></div>)}</dl>
+          <p class="more"><a href={t.ai.post.href} hreflang="en" lang="en">{t.ai.post.label}</a></p>
+        </div>
       </div>
     </section>
 
     <section id={anchors.blog[lang]} class="section wrap">
       <h2>{t.blog.heading}</h2>
       <PostList posts={posts.slice(0, 4)} lang={lang} />
-      <p class="all"><a href="/blog" hreflang="en">{ui[lang].allPosts}</a></p>
+      <p class="more"><a href="/blog" hreflang="en">{ui[lang].allPosts}</a></p>
     </section>
 
     <section id={anchors.contact[lang]} class="section wrap">
@@ -67,30 +72,27 @@ const t = site[lang];
 </Layout>
 
 <style>
-  .small { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .8rem 2.5rem; padding: 1.8rem 0; border-top: 1px solid var(--line); line-height: 1.65; }
-  .small h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
-  .small :global(.tags) { margin-top: .8rem; }
-  .where { margin-top: .35rem; color: var(--dim); }
+  article { margin: 2.5rem 0 3rem; }
+  article + article, .all { padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .where { color: var(--dim); }
+  h3 { max-width: 20em; margin: .5rem 0 1.1rem; font-size: clamp(1.9rem, 4.2vw, 3.3rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.06; }
+  .text { max-width: 44rem; font-size: 1.15rem; line-height: 1.6; }
 
   .career { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem; }
 
-  .ai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; margin-top: 2.5rem; }
-  dl > div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
-  dl > :first-child { border-top: 0; padding-top: .4rem; }
+  .ai { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 4rem; }
   dt { font-size: 1.2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
   dd { margin-top: .35rem; max-width: 44rem; line-height: 1.6; color: var(--dim); }
-  dd a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  dd a:hover { color: var(--fg); }
 
-  .all { margin-top: 1.25rem; }
-  .all a { font-weight: 600; border-bottom: 2px solid var(--accent); }
+  .more { margin-top: 1.25rem; }
+  .more a { font-weight: 600; border-bottom: 2px solid var(--accent); }
 
   .mailto { display: inline-block; margin-top: 1.25rem; font-size: clamp(1.9rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; overflow-wrap: anywhere; border-bottom: .08em solid var(--mark); transition: background-size .35s; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 100% 0; }
   .mailto:hover { color: var(--on-mark); background-size: 100% 100%; }
   .social { display: flex; gap: 1.5rem; margin-top: 1.5rem; color: var(--dim); font-weight: 500; }
   .social a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
-  @media (max-width: 800px) { .career, .ai { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 720px) { .small { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 800px) { .career, dl { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .mailto { transition: none; } }
 </style>

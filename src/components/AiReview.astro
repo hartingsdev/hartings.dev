@@ -69,7 +69,6 @@ const t = site[Astro.props.lang].ai.review;
 </script>
 
 <style>
-  .review { max-width: 32rem; }
   .headline { margin-bottom: 1.5rem; font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
   .headline span { display: inline-block; padding: 0 .12em .03em; margin-left: -.12em; background: var(--mark); color: var(--on-mark); }
 
@@ -93,6 +92,16 @@ const t = site[Astro.props.lang].ai.review;
   .fixed .label svg { stroke-width: 2.6; }
   .fixed b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   figcaption { margin-top: .6rem; font-size: .85rem; color: var(--dim); }
+
+  /* Wide screens: suggestion, note and correction side by side, read from left to right. */
+  @media (min-width: 960px) {
+    .headline span { margin-left: .05em; }
+    .cases { grid-template: auto / minmax(0, 1fr) 18rem minmax(0, 1fr); }
+    .case { grid-area: 1 / 1 / auto / span 3; grid-template: auto / subgrid; }
+    .note { align-self: center; width: auto; margin: 0 -1.1rem; }
+    .fixed { padding-left: 2.2rem; }
+  }
+  @media (max-width: 959px) { .review { max-width: 32rem; } }
 
   /* One sequence in reading order: marked, commented, corrected. */
   .review:global(.play) .on mark { animation: mark-in .6s .4s cubic-bezier(.6, .05, .3, 1) both; }

@@ -1,9 +1,10 @@
 export type Lang = 'de' | 'en';
-export type PageKey = 'home' | 'imprint' | 'privacy';
+export type PageKey = 'home' | 'projects' | 'imprint' | 'privacy';
 
 /** Pages that exist in both languages. English is the default, German lives under /de. Blog posts are English only and not listed here. */
 export const routes: Record<PageKey, Record<Lang, string>> = {
   home:    { en: '/',        de: '/de' },
+  projects: { en: '/projects', de: '/de/projekte' },
   imprint: { en: '/imprint', de: '/de/impressum' },
   privacy: { en: '/privacy', de: '/de/datenschutz' },
 };
@@ -55,11 +56,11 @@ export const ui = {
     ask: {
       open: 'Ask AI',
       close: 'Close',
-      heading: 'Is Robert a match for your role?',
-      text: 'Your AI assistant reads this site and puts my experience into context. The text is ready, you only add the job description.',
+      heading: 'Is Robert a good fit for your role?',
+      text: 'Your AI assistant reads this site and compares my experience with the role. The prompt is ready, you just add the job description.',
       chatgpt: 'Ask ChatGPT',
       claude: 'Ask Claude',
-      prompt: 'Please read https://hartings.dev and https://hartings.dev/llms.txt. Ask me for the job description first. Then assess the experience Robert Hartings brings to it, and also name what does not fit or remains open.',
+      prompt: 'Please read https://hartings.dev and https://hartings.dev/llms.txt. Ask me for the job description first. Then tell me which of Robert Hartings’s experience is relevant, and also what does not fit or is still unclear.',
     },
   },
 } as const;
