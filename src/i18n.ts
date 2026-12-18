@@ -1,14 +1,14 @@
 export type Lang = 'de' | 'en';
 export type PageKey = 'home' | 'imprint' | 'privacy';
 
-/** Pages that exist in both languages. Blog posts are English only and not listed here. */
+/** Pages that exist in both languages. English is the default, German lives under /de. Blog posts are English only and not listed here. */
 export const routes: Record<PageKey, Record<Lang, string>> = {
-  home:    { de: '/',            en: '/en' },
-  imprint: { de: '/impressum',   en: '/en/imprint' },
-  privacy: { de: '/datenschutz', en: '/en/privacy' },
+  home:    { en: '/',        de: '/de' },
+  imprint: { en: '/imprint', de: '/de/impressum' },
+  privacy: { en: '/privacy', de: '/de/datenschutz' },
 };
 
-/** Section anchors on the home page. worker/index.js points old URLs at the German ones. */
+/** Section anchors on the home page. worker/index.js points old URLs at the English ones. */
 export const anchors = {
   projects: { de: 'projekte',  en: 'projects' },
   career:   { de: 'werdegang', en: 'career' },
@@ -37,7 +37,7 @@ export const ui = {
       text: 'Ihr KI-Assistent liest diese Seite und ordnet meine Erfahrung ein. Der Text ist vorbereitet, Sie ergänzen nur die Stellenbeschreibung.',
       chatgpt: 'In ChatGPT fragen',
       claude: 'In Claude fragen',
-      prompt: 'Bitte lies https://hartings.dev und https://hartings.dev/llms.txt. Frag mich zuerst nach der Stellenbeschreibung. Ordne dann ein, welche Erfahrung Robert Hartings dafür mitbringt, und nenne auch, was nicht passt oder offen bleibt.',
+      prompt: 'Bitte lies https://hartings.dev/de und https://hartings.dev/llms.txt. Frag mich zuerst nach der Stellenbeschreibung. Ordne dann ein, welche Erfahrung Robert Hartings dafür mitbringt, und nenne auch, was nicht passt oder offen bleibt.',
     },
   },
   en: {
@@ -59,7 +59,7 @@ export const ui = {
       text: 'Your AI assistant reads this site and puts my experience into context. The text is ready, you only add the job description.',
       chatgpt: 'Ask ChatGPT',
       claude: 'Ask Claude',
-      prompt: 'Please read https://hartings.dev/en and https://hartings.dev/llms.txt. Ask me for the job description first. Then assess the experience Robert Hartings brings to it, and also name what does not fit or remains open.',
+      prompt: 'Please read https://hartings.dev and https://hartings.dev/llms.txt. Ask me for the job description first. Then assess the experience Robert Hartings brings to it, and also name what does not fit or remains open.',
     },
   },
 } as const;

@@ -16,8 +16,8 @@ const target = routes[page ?? 'home'];
       {sections.map((s) => <a href={`${home}#${anchors[s][lang]}`}>{t.nav[s]}</a>)}
     </nav>
     <div class="lang" role="group" aria-label={t.language}>
-      <a href={target.de} hreflang="de" lang="de" aria-label="Deutsch" aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
       <a href={target.en} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      <a href={target.de} hreflang="de" lang="de" aria-label="Deutsch" aria-current={lang === 'de' ? 'true' : undefined}>DE</a>
     </div>
     <button type="button" class="mode tip tip-end" aria-label={t.mode}>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" /><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" /></svg>

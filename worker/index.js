@@ -1,10 +1,16 @@
 const HOST = 'hartings.dev';
 
-// Pages of the old site, now sections of the home page.
 const MOVED = {
-  '/about': '/#werdegang',
-  '/projects': '/#projekte',
-  '/contact': '/#kontakt',
+  // Pages of the old site, now sections of the home page.
+  '/about': '/#career',
+  '/projects': '/#projects',
+  '/contact': '/#contact',
+  // Addresses from before English became the default language.
+  '/en': '/',
+  '/en/imprint': '/imprint',
+  '/en/privacy': '/privacy',
+  '/impressum': '/de/impressum',
+  '/datenschutz': '/de/datenschutz',
 };
 
 export default {
@@ -22,7 +28,7 @@ export default {
     // Unknown pages lead straight to the home page. Missing files stay a 404 so broken assets remain visible.
     const isPage = !/\.[a-z0-9]+$/i.test(path);
     if (response.status === 404 && isPage && (request.method === 'GET' || request.method === 'HEAD')) {
-      const home = path === '/en' || path.startsWith('/en/') ? '/en' : '/';
+      const home = path.startsWith('/de/') ? '/de' : '/';
       return Response.redirect(origin + home, 302);
     }
     if (!isPreview) return response;

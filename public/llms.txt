@@ -43,5 +43,5 @@
 - LinkedIn: https://linkedin.com/in/robert-hartings/
 - XING: https://xing.com/profile/Robert_Hartings
 - Email: robert@hartings.dev
-- Legal notice: https://hartings.dev/impressum
-- Privacy: https://hartings.dev/datenschutz
+- Legal notice: https://hartings.dev/imprint
+- Privacy: https://hartings.dev/privacy

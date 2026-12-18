@@ -65,4 +65,4 @@ Not a bad training ground.
 
 ---
 
-This is a topic I find genuinely interesting, and I'm sure there's more to say about it. If you have thoughts — whether you agree, disagree, or have your own experiences with this — I'd love to hear them. Feel free to reach out via [email](/en#contact).
+This is a topic I find genuinely interesting, and I'm sure there's more to say about it. If you have thoughts — whether you agree, disagree, or have your own experiences with this — I'd love to hear them. Feel free to reach out via [email](/#contact).

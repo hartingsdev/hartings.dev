@@ -44,7 +44,7 @@ It's clean and easy to read. I stopped it anyway:
 
 > This sounds as if I'm the one doing the legwork for the AI. And that makes me replaceable.
 
-In this picture the AI has the ideas and I sort them. It's really the other way round: I know the goal and the customer, and AI is one of my tools. I looked at five alternatives side by side, and that made it obvious: the format was the problem, not the drawing. So there is no diagram any more. Instead you see [a piece of code suggested by AI](/en#ai) that runs but breaks a rule of the business, and my note on what is wrong with it.
+In this picture the AI has the ideas and I sort them. It's really the other way round: I know the goal and the customer, and AI is one of my tools. I looked at five alternatives side by side, and that made it obvious: the format was the problem, not the drawing. So there is no diagram any more. Instead you see [a piece of code suggested by AI](/#ai) that runs but breaks a rule of the business, and my note on what is wrong with it.
 
 **My part:** noticing that a good-looking picture tells the wrong story, before a visitor does.
 
