@@ -39,27 +39,27 @@ const slice = (s: { x: number; y: number; h: number; first: boolean; last: boole
   return `M${s.x + tl} ${s.y}H${right - tr}q${tr} 0 ${tr} ${tr}V${bottom - br}q0 ${br} ${-br} ${br}H${s.x + r}q${-r} 0 ${-r} ${-r}V${s.y + tl}q0 ${-tl} ${tl} ${-tl}z`;
 };
 const views = [
-  layout({ name: 'wide', width: 1120, slab: 230, top: 58, heights: [42, 38, 52], gap: 24, first: 410, turn: 54, spread: 32, strand: 13, text: 796, tick: 12 }),
+  layout({ name: 'wide', width: 720, slab: 160, top: 46, heights: [33, 30, 42], gap: 18, first: 270, turn: 31, spread: 24, strand: 9, text: 500, tick: 9 }),
   layout({ name: 'narrow', width: 344, slab: 84, top: 48, heights: [23, 21, 30], gap: 16, first: 120, turn: 9, spread: 17, strand: 6, text: 206, tick: 7 }),
 ];
 ---
 <figure role="img" aria-label={t.alt}>
   {views.map((v) => {
     const wide = v.name === 'wide';
-    const pad = wide ? 24 : 12;
+    const pad = wide ? 18 : 12;
     return (
       <svg class={v.name} viewBox={`0 0 ${v.width} ${v.height}`} aria-hidden="true">
         {v.strands.map((l) => <path class="strand" d={l.d} pathLength="1" style={`--turn:${l.turn};stroke-width:${v.strand}`} />)}
 
-        <path class="rest" d={`M${v.slab} ${wide ? 22 : 18}H${v.text - (wide ? 16 : 10)}`} />
-        <text class="note" x={v.text} y={wide ? 28 : 14}>
+        <path class="rest" d={`M${v.slab} ${wide ? 17 : 18}H${v.text - (wide ? 12 : 10)}`} />
+        <text class="note" x={v.text} y={wide ? 22 : 14}>
           {wide ? t.rest.join(' ') : t.rest.map((line, i) => <tspan x={v.text} dy={i * 15}>{line}</tspan>)}
         </text>
 
-        <rect class="slab" width={v.slab} height={v.height} rx={wide ? 12 : 8} />
+        <rect class="slab" width={v.slab} height={v.height} rx={wide ? 10 : 8} />
         <text class="big slabname" x={wide ? pad : 9} y={v.height / 2 - (wide ? 4 : 6)}>{t.old}</text>
         {wide
-          ? <text class="note" x={pad} y={v.height / 2 + 24}>{t.oldNote.join(' ')}</text>
+          ? <text class="note" x={pad} y={v.height / 2 + 18}>{t.oldNote.join(' ')}</text>
           : t.oldNote.map((line, i) => <text class="note" x={9} y={v.height / 2 + 12 + i * 15}>{line}</text>)}
 
         {v.parts.flatMap((b) => b.slices).map((s) => {
@@ -68,7 +68,7 @@ const views = [
           const k = v.tick / 12;
           return (
             <g class="step" style={`--turn:${s.turn}`}>
-              <path class="slice" d={slice(s, v.width, wide ? 10 : 6)} />
+              <path class="slice" d={slice(s, v.width, wide ? 8 : 6)} />
               <circle cx={x} cy={y} r={v.tick} />
               <path class="tick" d={`M${x - 5 * k} ${y + .5 * k}L${x - 1.5 * k} ${y + 4 * k}L${x + 5 * k} ${y - 4 * k}`} />
             </g>
@@ -76,7 +76,7 @@ const views = [
         })}
         {v.parts.map((b, i) => (
           <g class="name" style={`--turn:${b.turn}`}>
-            <text class={i === 0 ? 'big' : 'title'} x={v.text} y={b.middle + (t.parts[i].note ? -2 : wide ? 7 : 5)}>{t.parts[i].title}</text>
+            <text class={i === 0 ? 'big' : 'title'} x={v.text} y={b.middle + (t.parts[i].note ? -2 : wide ? 6 : 5)}>{t.parts[i].title}</text>
             {t.parts[i].note && <text class="note" x={v.text} y={b.middle + (wide ? 27 : 17)}>{t.parts[i].note}</text>}
           </g>
         ))}
@@ -109,11 +109,12 @@ const views = [
   .strand { fill: none; stroke: var(--mark); stroke-dasharray: 1; }
   .slice { fill: var(--mark); }
   .step circle { fill: var(--on-mark); }
-  .tick { fill: none; stroke: var(--mark); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .rest { fill: none; stroke: var(--old); stroke-width: 6; stroke-linecap: round; stroke-dasharray: .1 13; }
-  text { fill: var(--fg); font-size: 20px; font-weight: 700; }
-  .big { font-size: 31px; font-weight: 800; letter-spacing: -.025em; }
-  .note { font-size: 18px; font-weight: 500; }
+  .tick { fill: none; stroke: var(--mark); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .rest { fill: none; stroke: var(--old); stroke-width: 5; stroke-linecap: round; stroke-dasharray: .1 11; }
+  text { fill: var(--fg); font-size: 17px; font-weight: 700; }
+  .big { font-size: 25px; font-weight: 800; letter-spacing: -.025em; }
+  .slabname { font-size: 23px; }
+  .note { font-size: 15px; font-weight: 500; }
   .rest + .note { fill: var(--dim); }
   .name text { fill: var(--on-mark); }
 

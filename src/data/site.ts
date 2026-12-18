@@ -42,7 +42,7 @@ interface SiteContent {
   projectsPage: { description: string; heading: string; intro: string; large: Project[]; small: SmallProject[] };
   chart: { alt: string; old: string; oldNote: string[]; caption: string; parts: { title: string; note?: string }[]; rest: string[] };
   career: { heading: string; today: string; stations: { year: string; title: string; text: string }[] };
-  ai: { heading: string; lead: string; review: { start: string; mark: string; pick: string; pause: string; resume: string; ai: string; fixed: string; example: string; cases: ReviewCase[] }; rows: { title: string; text: string }[]; post: { label: string; href: string } };
+  ai: { heading: string; lead: string; review: { start: string; mark: string; pick: string; pause: string; resume: string; ai: string; fixed: string; example: string; cases: ReviewCase[] }; rows: { title: string; text: string; link?: { label: string; href: string } }[] };
   blog: { heading: string };
   contact: { heading: string };
 }
@@ -171,10 +171,11 @@ export const site: Record<Lang, SiteContent> = {
         ],
       },
       rows: [
-        { title: 'Im Projektalltag', text: 'KI hilft mir, unbekannten Code zu verstehen, liest bei Reviews mit und schreibt Tests.' },
-        { title: 'Für den Kunden', text: 'Ich suche nach Abläufen, in denen KI wirklich Arbeit abnimmt.' },
+        { title: 'Im Projektalltag', text: 'KI hilft mir, unbekannten Code zu verstehen, liest bei Reviews als zweites Augenpaar mit und schreibt Tests, manchmal auch nur für den einmaligen Gebrauch.' },
+        { title: 'Für den Kunden', text: 'Ich suche nach Abläufen, in denen KI wirklich Arbeit abnimmt. Wo es passt, baue ich Lösungen so, dass auch KI-Agenten sie nutzen können.' },
+        { title: 'Als Sparringspartner', text: 'Bevor ich mich festlege, spiele ich Ideen und Lösungswege mit KI durch. Die Entscheidung treffe ich.' },
+        { title: 'Diese Website', text: 'In drei Tagen neu gebaut, der Code größtenteils von Claude.', link: aiPost },
       ],
-      post: aiPost,
     },
     blog: { heading: 'Blog' },
     contact: { heading: 'Schreiben Sie mir' },
@@ -301,10 +302,11 @@ export const site: Record<Lang, SiteContent> = {
         ],
       },
       rows: [
-        { title: 'In my daily work', text: 'AI helps me understand unfamiliar code, gives a second opinion in reviews and writes tests.' },
-        { title: 'For customers', text: 'I look for work that AI can really take off people’s hands.' },
+        { title: 'In my daily work', text: 'AI helps me understand unfamiliar code, gives a second opinion in reviews and writes tests, sometimes just for one-time use.' },
+        { title: 'For customers', text: 'I look for work that AI can really take off people’s hands. Where it makes sense, I build solutions that AI agents can use too.' },
+        { title: 'As a sparring partner', text: 'Before I commit to an approach, I talk through ideas and options with AI. The decision is mine.' },
+        { title: 'This website', text: 'Rebuilt in three days, with most of the code written by Claude.', link: aiPost },
       ],
-      post: aiPost,
     },
     blog: { heading: 'Blog' },
     contact: { heading: 'Get in touch' },

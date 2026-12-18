@@ -17,7 +17,7 @@ Astro 7 runs `astro dev` in the background when an agent starts it. Use your own
 - `src/data/site.ts`: all content of the home and projects pages in German and English. Both languages share one type, so a missing translation is a type error.
 - `src/data/posts.ts`: list of blog posts, read from the Markdown files. `format.ts` holds the date format.
 - `src/i18n.ts`: routes per language, section anchors, interface texts.
-- `src/components/Home.astro`: the home page, used by `src/pages/index.astro` (English, the default) and `src/pages/de/index.astro`. Short on purpose: two projects as teasers.
+- `src/components/Home.astro`: the home page, used by `src/pages/index.astro` (English, the default) and `src/pages/de/index.astro`. Short on purpose: two projects as teasers. From 1100px on, the career stands next to the projects.
 - `src/components/Projects.astro`: all project details, used by `src/pages/projects.astro` and `src/pages/de/projekte.astro`. Details belong here, not on the home page.
 - `src/components/`: `Hero` (rotating statements with sketch), `MigrationChart`, `AiReview` (AI suggestion with Robert's correction, a made-up example), `ProjectBlock`, `CareerLog`, `CvDownload`, `KeepPosition` (reading position across a language switch, needs the same headings in both languages), `AskAi`, `Header`, `Footer`.
 - `src/styles/global.css`: fonts, colour tokens, base styles, text styles for blog and legal pages. Everything else is scoped in its component.

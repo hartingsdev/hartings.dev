@@ -21,39 +21,42 @@ const { lead, retailer } = t.projects;
   <main>
     <Hero lang={lang} />
 
-    <section id={anchors.projects[lang]} class="section wrap">
-      <h2>{t.projects.heading}</h2>
-      <p class="lede">{t.projects.thread}</p>
-      <article>
-        <p class="where">{lead.where}</p>
-        <h3>{lead.title}</h3>
-        <p class="text">{lead.text}</p>
-        <MigrationChart lang={lang} />
-        <p class="more"><a href={`${details}#itestra`}>{lead.more}</a></p>
-      </article>
-      <article>
-        <p class="where">{retailer.where}</p>
-        <h3>{retailer.title}</h3>
-        <p class="text">{retailer.text}</p>
-        <p class="more"><a href={`${details}#retailer`}>{retailer.more}</a></p>
-      </article>
-      <p class="more all"><a href={details}>{t.projects.all}</a></p>
-    </section>
+    <div class="duo">
+      <section id={anchors.projects[lang]} class="section wrap">
+        <h2>{t.projects.heading}</h2>
+        <p class="lede">{t.projects.thread}</p>
+        <article>
+          <p class="where">{lead.where}</p>
+          <h3>{lead.title}</h3>
+          <p class="text">{lead.text}</p>
+          <MigrationChart lang={lang} />
+          <p class="more"><a href={`${details}#itestra`}>{lead.more}</a></p>
+        </article>
+        <article>
+          <p class="where">{retailer.where}</p>
+          <h3>{retailer.title}</h3>
+          <p class="text">{retailer.text}</p>
+          <p class="more"><a href={`${details}#retailer`}>{retailer.more}</a></p>
+        </article>
+        <p class="more all"><a href={details}>{t.projects.all}</a></p>
+      </section>
 
-    <section id={anchors.career[lang]} class="section wrap career">
-      <div><h2>{t.career.heading}</h2><CvDownload lang={lang} /></div>
-      <CareerLog lang={lang} />
-    </section>
+      <section id={anchors.career[lang]} class="section wrap career">
+        <div><h2>{t.career.heading}</h2><CvDownload lang={lang} /></div>
+        <CareerLog lang={lang} />
+      </section>
+    </div>
 
     <section id={anchors.ai[lang]} class="section wrap">
       <h2>{t.ai.heading}</h2>
       <p class="lede">{t.ai.lead}</p>
       <div class="ai">
         <AiReview lang={lang} />
-        <div>
-          <dl>{t.ai.rows.map((r) => <div><dt>{r.title}</dt><dd>{r.text}</dd></div>)}</dl>
-          <p class="more"><a href={t.ai.post.href} hreflang="en" lang="en">{t.ai.post.label}</a></p>
-        </div>
+        <dl>
+          {t.ai.rows.map((r) => (
+            <div><dt>{r.title}</dt><dd>{r.text}{r.link && <p class="more"><a href={r.link.href} hreflang="en" lang="en">{r.link.label}</a></p>}</dd></div>
+          ))}
+        </dl>
       </div>
     </section>
 
@@ -80,12 +83,14 @@ const { lead, retailer } = t.projects;
 
   .career { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem; }
 
-  .ai { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
-  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 4rem; }
+  .ai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; margin-top: 2.5rem; }
+  dl > div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  dl > :first-child { border-top: 0; padding-top: .4rem; }
   dt { font-size: 1.2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
   dd { margin-top: .35rem; max-width: 44rem; line-height: 1.6; color: var(--dim); }
 
   .more { margin-top: 1.25rem; }
+  dd .more { margin-top: .6rem; color: var(--fg); }
   .more a { font-weight: 600; border-bottom: 2px solid var(--accent); }
 
   .mailto { display: inline-block; margin-top: 1.25rem; font-size: clamp(1.9rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; overflow-wrap: anywhere; border-bottom: .08em solid var(--mark); transition: background-size .35s; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 100% 0; }
@@ -93,6 +98,14 @@ const { lead, retailer } = t.projects;
   .social { display: flex; gap: 1.5rem; margin-top: 1.5rem; color: var(--dim); font-weight: 500; }
   .social a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
-  @media (max-width: 800px) { .career, dl { grid-template-columns: minmax(0, 1fr); } }
+  /* Wide screens: the career stands next to the projects and follows while they scroll by. */
+  @media (min-width: 1100px) {
+    .duo { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 3.5rem; max-width: 74rem; margin-inline: auto; padding-inline: 1.5rem; border-top: 1px solid var(--line); }
+    .duo > .section { border-top: 0; padding-inline: 0; }
+    .duo h3 { font-size: 2.4rem; }
+    .duo > .career { grid-template-columns: minmax(0, 1fr); align-self: start; }
+  }
+  @media (min-width: 1100px) and (min-height: 800px) { .duo > .career { position: sticky; top: 3rem; } }
+  @media (max-width: 800px) { .career, .ai { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .mailto { transition: none; } }
 </style>

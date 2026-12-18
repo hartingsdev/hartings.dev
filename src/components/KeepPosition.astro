@@ -1,13 +1,13 @@
 ---
 // Keeps the reading position and the hero statement when the visitor switches the language.
 // Both languages have the same headings, so the position is stored as "heading n, plus a share
-// of the way to the next one". That still fits when the texts differ in length.
+// of the way to the next one". The career is left out: on wide screens it stands next to the projects. That still fits when the texts differ in length.
 ---
 <script is:inline>
   (() => {
     const key = 'position';
     const tops = () => {
-      const marks = [...document.querySelectorAll('main :is(h1, h2, h3, dt)')].map((e) => e.getBoundingClientRect().top + scrollY);
+      const marks = [...document.querySelectorAll('main :is(h1, h2, h3, dt):not(.career *)')].map((e) => e.getBoundingClientRect().top + scrollY);
       return [0, ...marks, document.documentElement.scrollHeight].sort((a, b) => a - b);
     };
 

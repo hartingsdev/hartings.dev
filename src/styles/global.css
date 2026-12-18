@@ -127,7 +127,7 @@ html:not(.js) .picker { display: none; }
 
 /* Sections of the home page */
 .section { padding-block: 4rem; }
-.hero ~ .section { border-top: 1px solid var(--line); }
+.hero ~ .section, .duo > .section { border-top: 1px solid var(--line); }
 .section h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
 .lede { max-width: 44rem; margin-top: .8rem; font-size: 1.25rem; line-height: 1.5; }
 
