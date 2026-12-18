@@ -54,10 +54,10 @@
 /* Colour tokens. Light is paper, dark is ink, both with the same highlighter. */
 :root {
   color-scheme: light dark;
-  --mark: #e8ff5a;
+  --mark: #dbeb68;
   --on-mark: #0c0c0e;
   /* Fallback for browsers without light-dark() */
-  --bg: #e8e4d9; --fg: #0c0c0e; --dim: #4a463e; --line: #cbc5b6; --surface: #f3f0e8; --accent: #0c0c0e; --old: #b3ac9b; --logo-line: #0c0c0e; --button-mark: #e8ff5a;
+  --bg: #e8e4d9; --fg: #0c0c0e; --dim: #4a463e; --line: #cbc5b6; --surface: #f3f0e8; --accent: #0c0c0e; --old: #b3ac9b; --logo-line: #0c0c0e; --button-mark: #dbeb68;
 }
 @supports (color: light-dark(#000, #fff)) {
   :root {
@@ -66,10 +66,10 @@
     --dim: light-dark(#4a463e, #aab2c2);
     --line: light-dark(#cbc5b6, #35415a);
     --surface: light-dark(#f3f0e8, #232e43);
-    --accent: light-dark(#0c0c0e, #e8ff5a);
+    --accent: light-dark(#0c0c0e, #dbeb68);
     --old: light-dark(#b3ac9b, #52607c);
     --logo-line: light-dark(#0c0c0e, #35415a);
-    --button-mark: light-dark(#e8ff5a, #0c0c0e);
+    --button-mark: light-dark(#dbeb68, #0c0c0e);
   }
 }
 :root[data-mode='light'] { color-scheme: light; }

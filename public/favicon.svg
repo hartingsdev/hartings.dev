@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="8" fill="#0c0c0e"/>
-  <text x="8" y="46" font-family="monospace" font-size="34" font-weight="700" fill="#e8ff5a">RH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- "RH" in JetBrains Mono, as thickened outlines so it looks the same on every device -->
+  <rect width="64" height="64" rx="12" fill="#0c0c0e"/>
+  <path d="M11.5 46.74L11.5 17.26L20.63 17.26Q23.25 17.26 25.23 18.33Q27.21 19.4 28.3 21.3Q29.39 23.19 29.39 25.74Q29.39 28.73 27.84 30.87Q26.28 33.01 23.62 33.82L29.8 46.74L25.52 46.74L19.86 34.22L15.14 34.22L15.14 46.74ZM15.14 30.95L20.63 30.95Q22.89 30.95 24.26 29.52Q25.64 28.08 25.64 25.74Q25.64 23.36 24.26 21.94Q22.89 20.53 20.63 20.53L15.14 20.53ZM35.78 46.74L35.78 17.26L39.41 17.26L39.41 29.86L48.86 29.86L48.86 17.26L52.5 17.26L52.5 46.74L48.86 46.74L48.86 33.17L39.41 33.17L39.41 46.74Z" fill="#dbeb68" stroke="#dbeb68" stroke-width="2.6"/>
 </svg>
