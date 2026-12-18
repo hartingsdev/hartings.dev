@@ -1,90 +1,28 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import { email } from '../data/site';
 ---
-<Layout title="Imprint" description="Impressum / Imprint for hartings.dev">
-  <Nav />
+<Layout title="Impressum" description="Impressum von hartings.dev" lang="de" page="imprint">
+  <main class="wrap page">
+    <h1>Impressum</h1>
+    <div class="prose">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>Robert Hartings<br />Am Gutshof 10<br />52080 Aachen<br />Deutschland</p>
+      <p>E-Mail: <a href={`mailto:${email}`}>{email}</a></p>
 
-  <main class="flex-1 max-w-3xl mx-auto px-6 pt-36 pb-24">
-    <header class="mb-12">
-      <p class="font-mono text-accent text-xs tracking-[0.3em] uppercase mb-4">Legal</p>
-      <h1 class="text-5xl font-extrabold tracking-tight">Impressum</h1>
-    </header>
+      <h2>Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV</h2>
+      <p>Robert Hartings<br />Am Gutshof 10<br />52080 Aachen</p>
 
-    <div class="space-y-8 text-muted leading-relaxed">
-      <section class="space-y-2">
-        <h2 class="text-paper font-semibold text-lg">Angaben gemäß § 5 TMG</h2>
-        <p>
-          Robert Hartings<br />
-          Am Gutshof 10<br />
-          52080 Aachen<br />
-          Deutschland
-        </p>
-      </section>
+      <h2>Haftung für Inhalte</h2>
+      <p>Für eigene Inhalte auf diesen Seiten bin ich nach den allgemeinen Gesetzen verantwortlich. Für fremde Informationen, die übermittelt oder gespeichert werden, gelten die Haftungsregeln der Artikel 4 bis 8 der Verordnung (EU) 2022/2065 (Digital Services Act) in Verbindung mit § 7 DDG. Danach besteht keine allgemeine Pflicht, solche Informationen zu überwachen oder aktiv nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+      <p>Verpflichtungen zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben davon unberührt. Sobald mir eine konkrete Rechtsverletzung bekannt wird, entferne ich die betroffenen Inhalte umgehend.</p>
 
-      <section class="space-y-2">
-        <h2 class="text-paper font-semibold text-lg">Kontakt</h2>
-        <p>E-Mail: <a href="mailto:robert@hartings.dev" class="text-accent hover:underline">robert@hartings.dev</a></p>
-      </section>
+      <h2>Haftung für Links</h2>
+      <p>Diese Website enthält Links zu externen Websites, auf deren Inhalte ich keinen Einfluss habe. Für sie ist stets der jeweilige Anbieter verantwortlich. Zum Zeitpunkt der Verlinkung waren keine rechtswidrigen Inhalte erkennbar. Eine dauerhafte Kontrolle ohne konkrete Anhaltspunkte ist nicht zumutbar. Sobald mir eine Rechtsverletzung bekannt wird, entferne ich den Link umgehend.</p>
 
-      <section class="space-y-2">
-        <h2 class="text-paper font-semibold text-lg">Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV</h2>
-        <p>
-          Robert Hartings<br />
-          Am Gutshof 10<br />
-          52080 Aachen
-        </p>
-      </section>
-
-      <section class="space-y-2">
-        <h2 class="text-paper font-semibold text-lg">Haftung für Inhalte</h2>
-        <p class="text-sm">
-          Als Diensteanbieter bin ich gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den
-          allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG bin ich als Diensteanbieter jedoch nicht
-          verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen
-          zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
-        </p>
-        <p class="text-sm">
-          Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen
-          Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt
-          der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
-          Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.
-        </p>
-      </section>
-
-      <section class="space-y-2">
-        <h2 class="text-paper font-semibold text-lg">Haftung für Links</h2>
-        <p class="text-sm">
-          Mein Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe.
-          Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der
-          verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
-        </p>
-        <p class="text-sm">
-          Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft.
-          Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche
-          Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht
-          zumutbar. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links umgehend entfernen.
-        </p>
-      </section>
-
-      <section class="space-y-2">
-        <h2 class="text-paper font-semibold text-lg">Urheberrecht</h2>
-        <p class="text-sm">
-          Die durch mich erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht.
-          Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des
-          Urheberrechtes bedürfen meiner schriftlichen Zustimmung. Downloads und Kopien dieser Seite sind nur
-          für den privaten, nicht kommerziellen Gebrauch gestattet.
-        </p>
-        <p class="text-sm">
-          Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte
-          Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem
-          auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen entsprechenden Hinweis.
-          Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Inhalte umgehend entfernen.
-        </p>
-      </section>
+      <h2>Urheberrecht</h2>
+      <p>Die von mir erstellten Inhalte auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Verwertung außerhalb der Grenzen des Urheberrechts bedürfen meiner schriftlichen Zustimmung. Downloads und Kopien sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Der Lebenslauf darf für Bewerbungs- und Auswahlverfahren gespeichert und weitergegeben werden.</p>
+      <p>Wo Inhalte nicht von mir stammen, beachte ich die Rechte Dritter. Falls Ihnen dennoch eine Urheberrechtsverletzung auffällt, bitte ich um einen Hinweis. Ich entferne solche Inhalte dann umgehend.</p>
     </div>
   </main>
-
-  <Footer />
 </Layout>

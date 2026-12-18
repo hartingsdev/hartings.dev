@@ -5,6 +5,8 @@ date: 2026-05-16
 description: What it's actually like to build a personal website with an AI coding assistant — including the parts where nothing works.
 ---
 
+_This post describes the first version of this site from May 2026. It has since been rebuilt, and [there is a post about that too](/blog/rebuilding-with-claude)._
+
 I've wanted to rebuild hartings.dev for a while. The old version was embarrassingly sparse, and every time I sat down to fix it, I'd spend an hour bikeshedding over the stack and then close the laptop. This time I decided to try something different: hand the wheel to Claude Code and see how far we'd get.
 
 Spoiler: we got pretty far. But not without some friction.
@@ -70,7 +72,7 @@ These loops didn't resolve themselves. The only way out was stepping back and re
 
 Once the environment was stable, the rest went smoothly. Claude read through the codebase, caught a CSS bug (a `position: absolute` element on a parent without `position: relative` — the kind of thing that's easy to miss), and started updating content based on my LinkedIn PDF.
 
-The content update was the most useful part. I uploaded my profile as a PDF, Claude extracted the relevant details — work history, projects, education — and rewrote the About and Projects pages accordingly. It asked clarifying questions where the LinkedIn descriptions were vague or where the NDA for my current project needed careful wording.
+The content update was the most useful part. I uploaded my profile as a PDF, Claude extracted the relevant details — work history, projects, education — and rewrote the About and Projects pages accordingly. It asked clarifying questions where the LinkedIn descriptions were vague or where a project description needed careful wording.
 
 A few rounds of back-and-forth on project descriptions, some favicon tweaking, fixing the navigation's `mix-blend-difference` that was bleeding through the hero heading — and the site was actually in a state I wasn't embarrassed by.
 

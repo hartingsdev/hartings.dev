@@ -1,0 +1,4 @@
+---
+interface Props { tags: string[] }
+---
+<ul class="tags">{Astro.props.tags.map((t) => <li>{t}</li>)}</ul>

@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { email } from '../../data/site';
+---
+<Layout title="Legal notice" description="Legal notice for hartings.dev" lang="en" page="imprint">
+  <main class="wrap page">
+    <h1>Legal notice</h1>
+    <div class="prose">
+      <p>This is a translation. The <a href="/impressum" hreflang="de">German version</a> is legally binding.</p>
+
+      <h2>Information according to Section 5 DDG (German Digital Services Act)</h2>
+      <p>Robert Hartings<br />Am Gutshof 10<br />52080 Aachen<br />Germany</p>
+      <p>Email: <a href={`mailto:${email}`}>{email}</a></p>
+
+      <h2>Responsible for content according to Section 18 (2) MStV</h2>
+      <p>Robert Hartings<br />Am Gutshof 10<br />52080 Aachen</p>
+
+      <h2>Liability for content</h2>
+      <p>I am responsible for my own content on these pages under general law. For third-party information that is transmitted or stored, the liability rules of Articles 4 to 8 of Regulation (EU) 2022/2065 (Digital Services Act) apply in conjunction with Section 7 DDG. Under these rules there is no general obligation to monitor such information or to actively look for circumstances that indicate illegal activity.</p>
+      <p>Obligations to remove or block information under general law remain unaffected. As soon as I become aware of a specific infringement, I will remove the content concerned without delay.</p>
+
+      <h2>Liability for links</h2>
+      <p>This website contains links to external websites whose content I cannot influence. The respective provider is always responsible for them. No illegal content was apparent when the links were set. Permanent monitoring without specific indications is not reasonable. As soon as I become aware of an infringement, I will remove the link without delay.</p>
+
+      <h2>Copyright</h2>
+      <p>The content I created on these pages is subject to German copyright law. Reproduction, editing, distribution and any use beyond the limits of copyright law require my written consent. Downloads and copies are permitted for private, non-commercial use only. The CV may be stored and passed on for application and selection procedures.</p>
+      <p>Where content is not my own, I respect the rights of third parties. If you nevertheless notice a copyright infringement, please let me know. I will then remove the content without delay.</p>
+    </div>
+  </main>
+</Layout>

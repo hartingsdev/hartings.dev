@@ -1,0 +1,21 @@
+---
+import { formatDate } from '../data/format';
+import type { posts as allPosts } from '../data/posts';
+import type { Lang } from '../i18n';
+
+interface Props { posts: typeof allPosts; lang: Lang }
+const { posts, lang } = Astro.props;
+---
+<ul>
+  {posts.map((p) => (
+    <li><a href={p.url} hreflang="en"><time class="mono" datetime={p.date}>{formatDate(p.date, lang)}</time><span lang="en">{p.title}</span></a></li>
+  ))}
+</ul>
+
+<style>
+  ul { margin-top: 1.5rem; }
+  a { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .15rem 1rem; align-items: baseline; padding: .85rem 0; border-top: 1px solid var(--line); font-size: 1.15rem; font-weight: 600; }
+  a:hover span { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  time { font-size: .85rem; font-weight: 400; color: var(--dim); }
+  @media (max-width: 600px) { a { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -6,14 +6,12 @@
     "dev": "astro dev --host",
     "build": "astro build",
     "preview": "astro preview --host",
-    "dev-local": "node scripts/astro.mjs dev --host",
-    "build-local": "node scripts/astro.mjs build",
-    "preview-local": "node scripts/astro.mjs preview --host"
+    "preview:worker": "astro build && wrangler dev"
   },
   "dependencies": {
-    "astro": "^6.1.10",
-    "@tailwindcss/typography": "^0.5.15",
-    "tailwindcss": "^3.4.0",
-    "autoprefixer": "^10.4.0"
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }

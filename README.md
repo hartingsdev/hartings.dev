@@ -1,57 +1,21 @@
 # hartings.dev
 
-Personal website and blog of Robert Hartings — Software Engineer at itestra GmbH.
+Personal website and blog of Robert Hartings, Senior Engineer at itestra.
 
-Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), deployed on [Cloudflare Pages](https://pages.cloudflare.com).
-
-## Stack
-
-- **Framework**: Astro 5 (static output)
-- **Styling**: Tailwind CSS + @tailwindcss/typography
-- **Fonts**: Bricolage Grotesque, JetBrains Mono (Google Fonts)
-- **Deployment**: Cloudflare Pages (direct integration)
+Built with [Astro](https://astro.build) and plain CSS, in German and English, with light and dark mode. Served by a [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with static assets.
 
 ## Development
 
 ```bash
-npm run dev      # Start dev server at http://localhost:4321
-npm run build    # Build for production
-npm run preview  # Preview production build
+npm install
+npm run dev             # http://localhost:4321
+npm run build           # static build to dist/
+npm run preview:worker  # build and run with the Worker, including redirects
 ```
 
-> **Note:** `node_modules/.bin/` symlinks do not work when the project is mounted from a Windows (NTFS) filesystem into a Linux environment. The npm scripts are configured to call the Astro binary directly via `node` to work around this.
+Structure, content rules and deployment are described in [CLAUDE.md](CLAUDE.md).
 
-## Project Structure
+## Content
 
-```
-src/
-├── components/     # Nav, Footer
-├── layouts/        # Layout.astro, PostLayout.astro
-├── pages/
-│   ├── blog/       # Markdown blog posts + index
-│   ├── index.astro
-│   ├── about.astro
-│   ├── projects.astro
-│   ├── contact.astro
-│   └── imprint.astro
-└── styles/
-    └── global.css
-public/
-├── favicon.svg
-└── _headers        # Cloudflare security headers
-```
-
-## Blog
-
-Blog posts live in `src/pages/blog/` as Markdown files with the following frontmatter:
-
-```md
----
-layout: ../../layouts/PostLayout.astro
-title: Post title
-date: YYYY-MM-DD
-description: Short description for meta tags and post listing.
----
-```
-
-Reading time is calculated automatically from word count.
+- Home page texts: `src/data/site.ts`
+- Blog posts: Markdown files in `src/pages/blog/`

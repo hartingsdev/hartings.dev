@@ -1,0 +1,36 @@
+---
+// Renders only when the PDF exists in public/ at build time.
+import { existsSync, statSync } from 'node:fs';
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang].cv;
+const file = 'robert-hartings-lebenslauf.pdf';
+const path = `public/${file}`;
+const size = existsSync(path) ? `PDF, ${Math.max(1, Math.round(statSync(path).size / 1024))} KB` : null;
+---
+{size && (
+  <a class="cv" href={`/${file}`} download data-started={t.started}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path class="arrow" d="M10 3V12M6 8.5L10 12.5L14 8.5M4 16.5H16" /><path class="check" d="M4 10.5L8.5 15L16 5.5" /></svg>
+    <span><strong aria-live="polite">{t.download}</strong><small>{size}</small></span>
+  </a>
+)}
+
+<script>
+  const cv = document.querySelector<HTMLAnchorElement>('a.cv');
+  cv?.addEventListener('click', () => {
+    cv.classList.add('done');
+    cv.querySelector('strong')!.textContent = cv.dataset.started!;
+  });
+</script>
+
+<style>
+  .cv { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.5rem; padding: .7rem 1.1rem .7rem .9rem; border-radius: .5rem; background: var(--mark); color: var(--on-mark); line-height: 1.25; }
+  .cv:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  span { display: grid; }
+  strong { font-weight: 700; }
+  small { font-size: .85rem; }
+  svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .check, .done .arrow { display: none; }
+  .done .check { display: inline; }
+</style>

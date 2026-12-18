@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { email } from '../../data/site';
+---
+<Layout title="Privacy policy" description="Privacy policy for hartings.dev" lang="en" page="privacy">
+  <main class="wrap page">
+    <h1>Privacy policy</h1>
+    <div class="prose">
+      <p>This is a translation. The <a href="/datenschutz" hreflang="de">German version</a> is legally binding.</p>
+
+      <h2>1. Controller</h2>
+      <p>Robert Hartings<br />Am Gutshof 10<br />52080 Aachen, Germany<br />Email: <a href={`mailto:${email}`}>{email}</a></p>
+
+      <h2>2. Hosting with Cloudflare</h2>
+      <p>This website is delivered through the Cloudflare network (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). When you open a page, Cloudflare processes technically necessary connection data, above all your IP address, the requested address, the time and your browser type, in order to deliver the content and protect the network from abuse. If a connection fails, your browser may report this error to Cloudflare.</p>
+      <p>The legal basis is Art. 6 (1) (f) GDPR. My legitimate interest is running the website securely and reliably. Cloudflare is certified under the EU-US Data Privacy Framework. Read more in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare’s privacy policy</a>.</p>
+
+      <h2>3. Fonts</h2>
+      <p>The fonts Bricolage Grotesque and JetBrains Mono are served by this website itself. No connection is made to a font provider such as Google Fonts.</p>
+
+      <h2>4. Audience measurement with Umami</h2>
+      <p>To see which pages are read, I use the software Umami. It runs on my own server in Germany, and I do not pass the data on to third parties.</p>
+      <p>Umami does not set cookies. It records the page visited and its title, the referring website, browser, operating system, device type, screen size, language and approximate location. Your IP address is processed during the visit to derive the approximate location and an irreversible visit identifier. It is not stored.</p>
+      <p>The legal basis is Art. 6 (1) (f) GDPR. My legitimate interest is keeping lean statistics to improve the website. If you turn on “Do Not Track” in your browser, nothing is recorded.</p>
+
+      <h2>5. Mode and language</h2>
+      <p>The website follows your device setting. Only if you switch the mode yourself does your browser store this choice under the name “mode” in its local storage, so that it applies on your next visit. It is not transmitted. You can delete it in your browser at any time.</p>
+      <p>If you switch the language, your browser briefly remembers your reading position (sessionStorage) so that you can continue in the same place. This entry is deleted when the next page loads and is not transmitted either.</p>
+      <p>The legal basis is Section 25 (2) no. 2 TDDDG, because storing it is necessary in each case for the function you requested.</p>
+
+      <h2>6. Links to AI assistants and profiles</h2>
+      <p>“Ask AI” contains links to ChatGPT (OpenAI) and Claude (Anthropic) with a prepared text. As long as you do not click one of these links, no data is sent to these providers. After the click, the provider receives the prepared text and the usual connection data. From then on its own privacy terms apply: <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">OpenAI</a>, <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic</a>.</p>
+      <p>The links to GitHub, LinkedIn and XING are plain links as well. Data is only transmitted when you click them.</p>
+
+      <h2>7. Contact by email</h2>
+      <p>If you write to me, I process your email address and the content of your message in order to answer you. The legal basis is Art. 6 (1) (f) GDPR. I do not pass the data on, and I delete it once our conversation is finished, unless statutory retention periods apply.</p>
+
+      <h2>8. Your rights</h2>
+      <p>You have the following rights towards me regarding your personal data:</p>
+      <ul>
+        <li>Access (Art. 15 GDPR)</li>
+        <li>Rectification (Art. 16 GDPR)</li>
+        <li>Erasure (Art. 17 GDPR)</li>
+        <li>Restriction of processing (Art. 18 GDPR)</li>
+        <li>Data portability (Art. 20 GDPR)</li>
+      </ul>
+      <p><strong>Right to object:</strong> Where I process data on the basis of Art. 6 (1) (f) GDPR, you can object to this processing at any time on grounds relating to your particular situation (Art. 21 GDPR).</p>
+      <p>A message to <a href={`mailto:${email}`}>{email}</a> is enough. You can also lodge a complaint with a data protection authority. For North Rhine-Westphalia this is the <a href="https://www.ldi.nrw.de/" target="_blank" rel="noopener noreferrer">LDI NRW</a>.</p>
+    </div>
+  </main>
+</Layout>

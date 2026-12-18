@@ -1,0 +1,96 @@
+---
+// The one-page site, rendered once per language.
+import Layout from '../layouts/Layout.astro';
+import CareerLog from './CareerLog.astro';
+import AiReview from './AiReview.astro';
+import CvDownload from './CvDownload.astro';
+import Hero from './Hero.astro';
+import MigrationChart from './MigrationChart.astro';
+import PostList from './PostList.astro';
+import ProjectBlock from './ProjectBlock.astro';
+import Tags from './Tags.astro';
+import { anchors, ui, type Lang } from '../i18n';
+import { email, site, socials } from '../data/site';
+import { posts } from '../data/posts';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = site[lang];
+---
+<Layout title={t.title} description={t.description} lang={lang} page="home">
+  <main>
+    <Hero lang={lang} />
+
+    <section id={anchors.projects[lang]} class="section wrap">
+      <h2>{t.projects.heading}</h2>
+      <p class="lede">{t.projects.thread}</p>
+      <ProjectBlock project={t.projects.lead}><MigrationChart lang={lang} /></ProjectBlock>
+      <ProjectBlock project={t.projects.retailer} featureFirst />
+      {t.projects.small.map((p) => (
+        <article class="small">
+          <div><h3>{p.title}</h3><p class="where">{p.where}</p></div>
+          <div><p>{p.text}</p><Tags tags={p.tags} /></div>
+        </article>
+      ))}
+    </section>
+
+    <section id={anchors.career[lang]} class="section wrap career">
+      <div><h2>{t.career.heading}</h2><CvDownload lang={lang} /></div>
+      <CareerLog lang={lang} />
+    </section>
+
+    <section id={anchors.ai[lang]} class="section wrap">
+      <h2>{t.ai.heading}</h2>
+      <p class="lede">{t.ai.lead}</p>
+      <div class="ai">
+        <AiReview lang={lang} />
+        <dl>
+          {t.ai.rows.map((r) => (
+            <div><dt>{r.title}</dt><dd>{r.text}{r.link && <Fragment> <a href={r.link.href} hreflang="en" lang="en">{r.link.label}</a></Fragment>}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id={anchors.blog[lang]} class="section wrap">
+      <h2>{t.blog.heading}</h2>
+      <PostList posts={posts.slice(0, 4)} lang={lang} />
+      <p class="all"><a href="/blog" hreflang="en">{ui[lang].allPosts}</a></p>
+    </section>
+
+    <section id={anchors.contact[lang]} class="section wrap">
+      <h2>{t.contact.heading}</h2>
+      <a class="mailto" href={`mailto:${email}`}>{email}</a>
+      <p class="social">{socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .small { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .8rem 2.5rem; padding: 1.8rem 0; border-top: 1px solid var(--line); line-height: 1.65; }
+  .small h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .small :global(.tags) { margin-top: .8rem; }
+  .where { margin-top: .35rem; color: var(--dim); }
+
+  .career { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem; }
+
+  .ai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; margin-top: 2.5rem; }
+  dl > div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  dl > :first-child { border-top: 0; padding-top: .4rem; }
+  dt { font-size: 1.2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+  dd { margin-top: .35rem; max-width: 44rem; line-height: 1.6; color: var(--dim); }
+  dd a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  dd a:hover { color: var(--fg); }
+
+  .all { margin-top: 1.25rem; }
+  .all a { font-weight: 600; border-bottom: 2px solid var(--accent); }
+
+  .mailto { display: inline-block; margin-top: 1.25rem; font-size: clamp(1.9rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; overflow-wrap: anywhere; border-bottom: .08em solid var(--mark); transition: background-size .35s; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 100% 0; }
+  .mailto:hover { color: var(--on-mark); background-size: 100% 100%; }
+  .social { display: flex; gap: 1.5rem; margin-top: 1.5rem; color: var(--dim); font-weight: 500; }
+  .social a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 800px) { .career, .ai { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .small { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .mailto { transition: none; } }
+</style>

@@ -1,0 +1,47 @@
+# Robert Hartings
+
+> Senior Engineer at itestra GmbH, Germany; software developer and consultant. Replaces legacy systems while the business keeps running and solves customers' problems with whatever fits the task: code in different languages, existing tools or AI. German site: https://hartings.dev, English: https://hartings.dev/en
+
+## Main work: modernising legacy systems
+
+- At itestra full-time since July 2024, after an internship and a working student job; Senior Engineer since July 2026
+- Turns monolithic legacy systems into separate services for enterprise customers, step by step instead of in one big bang, so customers benefit early and the business keeps running
+- Each business process moves completely, from the database to the user interface; the old system keeps running in the meantime and both are kept in sync
+- Responsible for core business logic: works out with the customer how things should work and makes sure the system does exactly that
+- Full-stack, with APIs that AI can use too
+- Sets direction for colleagues and decides in reviews what goes into the system
+- Advises the customer directly, suggests improvements and builds them; helps in production support
+- Co-leads several subprojects with a colleague
+- Technology: Java, Spring Boot, React, SQL, REST
+
+## A small retailer's IT, on the side since around 2014
+
+- Solely responsible, from decisions to operations
+- Moved the online shop from 1&1 to Shopify in 2024: several thousand products, data cleanup, new layout
+- Self-hosted email with archiving, password manager, backups
+
+## Smaller projects
+
+- CTF Lab Platform (Bachelor's thesis): platform for attack-defense hacking competitions in an IT security course; FastAPI, Vue 3, TypeScript, Redis, SQL
+- brAInstorm (itestra Coding Camp 2022, team of seven): brainstorming board that groups contributions by meaning; Flask, Vue.js, machine learning
+
+## Working with AI
+
+- Uses AI to understand unfamiliar code, as an additional reviewer, for writing tests and as a sparring partner; decisions stay with him
+- Looks for processes where AI really takes work off people's hands; where it fits, builds solutions so that AI agents can use them too
+- This site is built with Claude Code; a post describes what his part was: https://hartings.dev/blog/rebuilding-with-claude
+
+## Education
+
+- M.Sc. Computer Science, RWTH Aachen University, 2024 (member of the CTF team RWTHCTF)
+- B.Sc. Computer Science, Hochschule Niederrhein, 2020
+
+## Links
+
+- Blog (English): https://hartings.dev/blog
+- GitHub: https://github.com/hartingsdev
+- LinkedIn: https://linkedin.com/in/robert-hartings/
+- XING: https://xing.com/profile/Robert_Hartings
+- Email: robert@hartings.dev
+- Legal notice: https://hartings.dev/impressum
+- Privacy: https://hartings.dev/datenschutz

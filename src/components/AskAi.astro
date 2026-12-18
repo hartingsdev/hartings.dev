@@ -1,0 +1,56 @@
+---
+// Floating button with a prepared prompt. Nothing leaves the site before the visitor follows a link.
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang].ask;
+const q = encodeURIComponent(t.prompt);
+---
+<details class="ask">
+  <summary>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" /><circle cx="10" cy="10" r="3.2" /></svg>
+    <span class="open">{t.open}</span><span class="close">{t.close}</span>
+  </summary>
+  <div class="panel">
+    <p class="heading">{t.heading}</p>
+    <p class="text">{t.text}</p>
+    <a href={`https://chatgpt.com/?q=${q}`} target="_blank" rel="noopener noreferrer">{t.chatgpt}</a>
+    <a href={`https://claude.ai/new?q=${q}`} target="_blank" rel="noopener noreferrer">{t.claude}</a>
+  </div>
+</details>
+
+<script>
+  const ask = document.querySelector<HTMLDetailsElement>('.ask')!;
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !ask.open) return;
+    ask.open = false;
+    ask.querySelector('summary')!.focus();
+  });
+  addEventListener('click', (e) => {
+    if (ask.open && !ask.contains(e.target as Node)) ask.open = false;
+  });
+</script>
+
+<style>
+  .ask { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; }
+  summary { display: flex; align-items: center; gap: .55rem; padding: .7rem 1.15rem .7rem .8rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 600; font-size: .95rem; list-style: none; cursor: pointer; box-shadow: 0 6px 24px -8px rgba(0, 0, 0, .35); transition: transform .2s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { transform: translateY(-2px); }
+  summary:focus-visible { border-radius: 999px; }
+  svg { width: 1.25rem; height: 1.25rem; }
+  rect { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  circle { fill: var(--button-mark); }
+  .close, .ask[open] .open { display: none; }
+  .ask[open] .close { display: inline; }
+  .panel { position: absolute; right: 0; bottom: calc(100% + .75rem); display: grid; gap: .5rem; width: min(21rem, calc(100vw - 2rem)); padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: 0 12px 40px -12px rgba(0, 0, 0, .35); transform-origin: bottom right; }
+  .ask[open] .panel { animation: ask-in .22s cubic-bezier(.2, .7, .1, 1); }
+  .heading { font-weight: 700; }
+  .text { margin-bottom: .5rem; font-size: .9rem; color: var(--dim); }
+  .panel a { padding: .6rem 1rem; border: 1px solid var(--dim); border-radius: 999px; font-weight: 600; text-align: center; }
+  .panel a:hover { background: var(--mark); color: var(--on-mark); border-color: var(--mark); }
+  .panel a:focus-visible { border-radius: 999px; }
+  @keyframes ask-in { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+  @media (min-width: 640px) { .ask { right: 1.5rem; bottom: 1.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .ask[open] .panel { animation: none; } summary { transition: none; } }
+  @media print { .ask { display: none; } }
+</style>

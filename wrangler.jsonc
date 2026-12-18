@@ -1,0 +1,17 @@
+{
+  // Static site served as Cloudflare Workers static assets; built by Workers Builds on push to main.
+  // worker/index.js runs first: canonical host, HTTPS, and unknown paths go to the home page.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hartings-dev",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none",
+    "html_handling": "drop-trailing-slash"
+  },
+  // Reachable on workers.dev for feedback until hartings.dev is moved over from Cloudflare Pages.
+  "workers_dev": true
+}

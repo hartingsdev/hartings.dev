@@ -1,0 +1,41 @@
+---
+// Keeps the reading position and the hero statement when the visitor switches the language.
+// Both languages have the same headings, so the position is stored as "heading n, plus a share
+// of the way to the next one". That still fits when the texts differ in length.
+---
+<script is:inline>
+  (() => {
+    const key = 'position';
+    const tops = () => {
+      const marks = [...document.querySelectorAll('main :is(h1, h2, h3, dt)')].map((e) => e.getBoundingClientRect().top + scrollY);
+      return [0, ...marks, document.documentElement.scrollHeight].sort((a, b) => a - b);
+    };
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if (saved && saved.path === location.pathname.replace(/(?<=.)\/$/, '')) {
+        const t = tops();
+        if (saved.count === t.length) scrollTo({ top: t[saved.index] + saved.share * (t[saved.index + 1] - t[saved.index]), behavior: 'instant' });
+        if (saved.claim > 0) document.documentElement.dataset.claim = saved.claim;
+        if (saved.paused) document.documentElement.dataset.paused = '';
+      }
+    } catch {}
+
+    document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => {
+      const t = tops();
+      const index = Math.max(0, t.findLastIndex((top, i) => top <= scrollY && i < t.length - 1));
+      const picks = [...document.querySelectorAll('.hero .pick')];
+      try {
+        sessionStorage.setItem(key, JSON.stringify({
+          path: new URL(a.href).pathname,
+          count: t.length,
+          index,
+          share: (scrollY - t[index]) / (t[index + 1] - t[index] || 1),
+          claim: picks.findIndex((p) => p.getAttribute('aria-pressed') === 'true'),
+          paused: !!document.querySelector('.hero .pause.stopped'),
+        }));
+      } catch {}
+    }));
+  })();
+</script>

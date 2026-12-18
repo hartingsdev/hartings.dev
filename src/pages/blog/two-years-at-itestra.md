@@ -53,4 +53,4 @@ Two years in: still enjoying it, still learning, and not planning to slow down a
 
 ---
 
-If any of this resonates — or if your experience looked completely different — I'd love to hear about it. Feel free to reach out via the [contact page](/contact).
+If any of this resonates — or if your experience looked completely different — I'd love to hear about it. Feel free to reach out via [email](/en#contact).

@@ -1,0 +1,174 @@
+---
+// One statement at a time with its proof and a matching sketch. Rotates until paused.
+import type { Lang } from '../i18n';
+import { email, site } from '../data/site';
+
+interface Props { lang: Lang }
+const t = site[Astro.props.lang];
+const { system, customer, ai } = t.sketch;
+---
+<section class="hero wrap">
+  <div>
+    <h1>{t.name}</h1>
+    <div class="stage">
+      {t.claims.map((c, i) => (
+        <div class:list={['claim', i === 0 && 'on']}>
+          <p class="big">{c.start} <span class="hl">{c.mark}</span></p>
+          <p class="proof">{c.proof}</p>
+        </div>
+      ))}
+    </div>
+    <div class="picker" role="group" aria-label={t.pickLabel}>
+      {t.claims.map((c, i) => (
+        <button type="button" class="pick" data-part={c.part} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}<span class="sr-only">: {c.start} {c.mark}</span></button>
+      ))}
+      <button type="button" class="pause tip" data-pause={t.pause} data-resume={t.resume} aria-label={t.pause}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5V15M13 5V15" /><path class="i-play" d="M7 4.5L15 10L7 15.5Z" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="sketch" data-active="old">
+    <svg class="scene system" viewBox="0 0 600 400" role="img" aria-label={system.alt}>
+      <g data-part="old">
+        <rect class="glow" x="14" y="50" width="180" height="290" rx="10" />
+        <rect x="30" y="68" width="148" height="126" rx="6" class="stroke" />
+        <path class="code" d="M46 92H118M46 112H150M46 132H100M46 152H136M46 172H82" />
+        <path d="M80 194v18h48v-18" class="stroke" />
+        <rect x="40" y="226" width="128" height="92" rx="4" class="stroke" />
+        <path d="M54 250H154M54 272H154M54 294H154" class="thin" />
+        <text x="14" y="36" class="cap">{system.old}</text>
+        <text x="14" y="370" class="lbl">{system.oldNote}</text>
+      </g>
+      <g>
+        <path d="M218 162H302M294 155L302 162L294 169" class="stroke" />
+        <path d="M302 226H218M226 219L218 226L226 233" class="stroke" />
+        <text x="260" y="201" class="box" text-anchor="middle">{system.sync}</text>
+      </g>
+      <g data-part="new">
+        <rect class="glow" x="326" y="50" width="260" height="290" rx="10" />
+        {system.boxes.map((name, i) => (
+          <g transform={`translate(342 ${62 + i * 68})`}>
+            <rect width="228" height="60" rx="6" class="stroke" />
+            <text x="16" y="38" class="box">{name}</text>
+          </g>
+        ))}
+        <path d="M456 122V130M456 190V198M456 258V266" class="thin" />
+        <text x="326" y="36" class="cap">{system.new}</text>
+        <text x="326" y="370" class="lbl">{system.newNote}</text>
+      </g>
+    </svg>
+
+    <svg class="scene customer" viewBox="0 0 600 400" role="img" aria-label={customer.alt}>
+      <text x="14" y="36" class="cap">{customer.title}</text>
+      <rect x="6" y="126" width="172" height="136" rx="6" class="stroke" />
+      {customer.customer.map((line, i) => <text x="20" y={[168, 204, 228][i]} class={i ? 'sub' : 'cap'}>{line}</text>)}
+      <path d="M188 180H218M210 173L218 180L210 187M218 208H188M196 201L188 208L196 215" class="stroke" />
+      <g class="marked">
+        <rect class="glow" x="228" y="96" width="138" height="196" rx="10" />
+        {customer.me.map((line, i) => <text x="244" y={[168, 204, 228][i]} class={i ? 'sub' : 'cap'}>{line}</text>)}
+      </g>
+      <path d="M376 194H404M396 187L404 194L396 201" class="stroke" />
+      <rect x="414" y="126" width="180" height="136" rx="6" class="stroke" />
+      {customer.production.map((line, i) => <text x="428" y={[168, 204, 228][i]} class={i ? 'sub' : 'cap'}>{line}</text>)}
+    </svg>
+
+    <svg class="scene ai" viewBox="0 0 600 400" role="img" aria-label={ai.alt}>
+      <text x="14" y="36" class="cap">{ai.title}</text>
+      <circle cx="84" cy="150" r="32" class="stroke" />
+      <path d="M26 246a58 58 0 0 1 116 0z" class="stroke" />
+      <text x="84" y="290" class="box" text-anchor="middle">{ai.human}</text>
+      <path d="M158 196H190M180 187L190 196L180 205" class="stroke" />
+      <g class="marked">
+        <rect class="glow" x="204" y="80" width="192" height="232" rx="10" />
+        <rect x="226" y="106" width="148" height="122" rx="6" class="stroke" />
+        <path d="M226 134H374" class="stroke" />
+        <path d="M240 120h1M254 120h1M268 120h1" class="code" />
+        <path d="M244 158H330M244 180H356M244 202H306" class="code" />
+        <text x="300" y="284" class="cap" text-anchor="middle">{ai.solution}</text>
+      </g>
+      <path d="M442 196H410M420 187L410 196L420 205" class="stroke" />
+      <path d="M516 122V108" class="stroke" />
+      <circle cx="516" cy="100" r="7" class="stroke" />
+      <rect x="464" y="122" width="104" height="84" rx="16" class="stroke" />
+      <path d="M496 156v10M536 156v10" class="code" />
+      <path d="M500 186H532" class="stroke" />
+      <path d="M482 246v-10a16 16 0 0 1 16-16h36a16 16 0 0 1 16 16v10z" class="stroke" />
+      <text x="516" y="290" class="box" text-anchor="middle">{ai.agent}</text>
+    </svg>
+  </div>
+
+  <div class="about">
+    <p>{t.intro}</p>
+    <a href={`mailto:${email}`}>{email}</a>
+  </div>
+</section>
+
+<script>
+  const sketch = document.querySelector<HTMLElement>('.hero .sketch')!;
+  const claims = [...document.querySelectorAll<HTMLElement>('.hero .claim')];
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('.hero .pick')];
+  const pause = document.querySelector<HTMLButtonElement>('.hero .pause')!;
+  let current = 0;
+  let timer: number | undefined;
+
+  const show = (n: number) => {
+    current = n;
+    claims.forEach((c, k) => c.classList.toggle('on', k === n));
+    picks.forEach((b, k) => b.setAttribute('aria-pressed', String(k === n)));
+    sketch.dataset.active = picks[n].dataset.part;
+  };
+  const run = (on: boolean) => {
+    clearInterval(timer);
+    timer = on ? window.setInterval(() => show((current + 1) % claims.length), 6000) : undefined;
+    pause.classList.toggle('stopped', !on);
+    pause.setAttribute('aria-label', (on ? pause.dataset.pause : pause.dataset.resume)!);
+  };
+
+  pause.addEventListener('click', () => run(timer === undefined));
+  // Choosing a statement gives it a full turn; only the pause button stops the rotation.
+  picks.forEach((b, k) => b.addEventListener('click', () => { show(k); if (timer !== undefined) run(true); }));
+  // KeepPosition hands over the statement and the pause state after a language switch.
+  const { claim, paused } = document.documentElement.dataset;
+  if (claim) show(Number(claim));
+  run(paused === undefined && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: center; padding-block: clamp(2rem, 7vh, 5rem) 5rem; }
+  h1 { margin-bottom: 1.25rem; font-size: 1rem; font-weight: 500; color: var(--dim); }
+  .stage { display: grid; }
+  /* All statements share one cell, so the tallest one sets the height and nothing jumps. */
+  .claim { grid-area: 1 / 1; visibility: hidden; }
+  .claim.on { visibility: visible; }
+  .big { font-size: clamp(2.2rem, 4.5vw, 4.1rem); line-height: 1.04; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+  .hl { padding: 0 .08em; margin: 0 -.08em; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 60% / 0 88%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .on .hl { color: var(--on-mark); background-size: 100% 88%; animation: swipe .6s cubic-bezier(.6, .05, .3, 1); }
+  @keyframes swipe { from { background-size: 0 88%; color: var(--fg); } }
+  .proof { margin-top: 1.1rem; max-width: 32rem; font-size: 1.15rem; line-height: 1.55; }
+
+  .sketch { display: grid; }
+  .scene { --ink: var(--fg); grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+  .sketch:is([data-active='old'], [data-active='both'], [data-active='new']) .system,
+  .sketch[data-active='customer'] .customer,
+  .sketch[data-active='ai'] .ai { opacity: 1; visibility: visible; }
+  .stroke, .thin, .code { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; transition: stroke .3s; }
+  .thin { stroke-width: 1.2; }
+  .code { stroke-width: 4; }
+  .cap { font-size: 27px; font-weight: 700; fill: var(--fg); }
+  .lbl { font-size: 23px; fill: var(--dim); }
+  .box { font-size: 24px; font-weight: 600; fill: var(--ink); transition: fill .3s; }
+  .sub { font-size: 21px; fill: var(--ink); transition: fill .3s; }
+  .glow { fill: var(--mark); opacity: 0; transition: opacity .3s; }
+  .marked, .sketch:is([data-active='old'], [data-active='both']) [data-part='old'], .sketch:is([data-active='new'], [data-active='both']) [data-part='new'] { --ink: var(--on-mark); }
+  .marked .cap { fill: var(--on-mark); }
+  .marked .glow, .sketch:is([data-active='old'], [data-active='both']) [data-part='old'] .glow, .sketch:is([data-active='new'], [data-active='both']) [data-part='new'] .glow { opacity: 1; }
+
+  .about { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 3rem; }
+  .about p { max-width: 40rem; font-size: 1.15rem; line-height: 1.6; color: var(--dim); }
+  .about a { font-weight: 600; font-size: 1.1rem; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+  @media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr); } .sketch { max-width: 34rem; } }
+  @media (max-width: 480px) { .lbl { font-size: 25px; } .sub { font-size: 23px; } }
+  @media (prefers-reduced-motion: reduce) { .on .hl { animation: none; } .scene, .scene * { transition: none; } }
+</style>

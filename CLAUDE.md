@@ -1,71 +1,67 @@
-# hartings.dev — Claude Instructions
+# hartings.dev
 
-## Project Overview
+Personal website and blog of Robert Hartings. Astro 7, static output, plain CSS. Delivered by a Cloudflare Worker with static assets.
 
-Personal website and blog built with Astro 5 and Tailwind CSS. Static output, deployed on Cloudflare Pages via direct GitHub integration.
+## Commands
 
-## Environment Notes
-
-This project runs in a Docker sandbox with the workspace mounted from a Windows (NTFS) host. This has two important implications:
-
-- **`node_modules/.bin/` is empty** — NTFS does not support Unix symlinks. `npm install` will fail with `EPERM: symlink`. The npm scripts are configured to call `node node_modules/astro/astro.js` directly to work around this.
-- **Dev server needs `--host`** — Start with `npm run dev` (already includes `--host`) to bind on `0.0.0.0` for port forwarding to work.
-- **Dev server startup is slow** — ~50 seconds on first start due to the Tailwind integration hook. No output during startup is normal.
-
-## Running the Dev Server
-
-In CI / normal Linux environments:
 ```bash
-npm run dev
+npm run dev             # dev server on http://localhost:4321
+npm run build           # static build to dist/
+npm run preview:worker  # build and run the real Worker locally (redirects, headers)
 ```
 
-In the Docker sandbox (Windows NTFS mount — no `.bin/` symlinks):
-```bash
-npm run dev-local
-```
+Astro 7 runs `astro dev` in the background when an agent starts it. Use your own port (`npx astro dev --port 4329`), never `--force`, which would replace a server that is already running, and end it with `npx astro dev stop`.
 
-Same pattern applies for `build` / `build-local` and `preview` / `preview-local`.
+## Structure
 
-The server starts on port 4321. If port 4321 is taken, Astro will try 4322, 4323, etc.
+- `src/data/site.ts`: all home page content in German and English. Both languages share one type, so a missing translation is a type error.
+- `src/data/posts.ts`: list of blog posts, read from the Markdown files. `format.ts` holds the date format.
+- `src/i18n.ts`: routes per language, section anchors, interface texts.
+- `src/components/Home.astro`: the one-page site, used by `src/pages/index.astro` (German) and `src/pages/en/index.astro`.
+- `src/components/`: `Hero` (rotating statements with sketch), `MigrationChart`, `AiReview` (AI suggestion with Robert's correction, a made-up example), `ProjectBlock`, `CareerLog`, `CvDownload`, `KeepPosition` (reading position across a language switch, needs the same headings in both languages), `AskAi`, `Header`, `Footer`.
+- `src/styles/global.css`: fonts, colour tokens, base styles, text styles for blog and legal pages. Everything else is scoped in its component.
+- `worker/index.js`: canonical host and HTTPS, redirects of old pages, unknown pages to the home page.
+- `public/llms.txt`: summary for AI assistants. `public/og-de.png` and `og-en.png`: preview images for shared links (1200 x 630), they repeat the first hero statement.
 
-## Tech Stack
+## Rules
 
-- Astro 5 (`src/pages/` for routing, `.astro` components)
-- Tailwind CSS with custom theme (`tailwind.config.mjs`)
-- Custom colors: `ink` (background), `paper` (text), `muted`, `line` (borders), `accent` (yellow `#e8ff5a`)
-- Custom fonts: `Bricolage Grotesque` (sans), `JetBrains Mono` (mono)
+- **No invented content.** Statements about Robert, projects, customers or numbers must be confirmed by him. Customers stay anonymous, also in commit messages.
+- **Keep in step:** a content change in `site.ts` usually affects both languages and `public/llms.txt`.
+- **Colours** only through the tokens in `global.css`. They use `light-dark()`; check both modes. The highlighter colour `--mark` is a background, never text on a light background. Use `--accent` for lines and small marks.
+- **Motion** needs a reason, must respect `prefers-reduced-motion`, and anything that moves by itself needs a way to pause it.
+- **Selectors in scripts** must start at the component's own root (`.hero .claim`, not `.claim`). Styles are scoped, `document.querySelector` is not.
+- **Privacy policy** (`datenschutz.astro` and `en/privacy.astro`) must match what the site loads and stores. Update both when adding a service.
+- New pages in both languages go into `routes` in `src/i18n.ts`; hreflang, language switch and sitemap follow from there.
 
-## Content
+## Blog
 
-- **Blog posts**: Markdown files in `src/pages/blog/` — reading time calculated automatically
-- **Projects**: Defined as a data array in `src/pages/projects.astro`
-- **About/Contact/Imprint**: Static `.astro` pages
-
-## Deployment
-
-Cloudflare Pages — direct GitHub integration. Pushes to `main` trigger automatic builds. Build command: `npm run build`. Output directory: `dist/`.
-
-## Blog Post Frontmatter
+Markdown files in `src/pages/blog/`, in English only:
 
 ```md
 ---
 layout: ../../layouts/PostLayout.astro
-title: "Title (quote if it contains colons)"
+title: "Title (quote it if it contains a colon)"
 date: YYYY-MM-DD
-description: Short description for meta/OG tags.
+description: One sentence for search results and link previews.
 ---
 ```
 
-## Adding a Project
+The home page shows the four newest posts, `/blog` shows all.
 
-Edit the `projects` array in `src/pages/projects.astro`:
+## CV
 
-```js
-{
-  title: 'Project name',
-  description: 'Description text.',
-  tags: ['Tag1', 'Tag2'],
-  href: 'https://github.com/...',  // or null
-  status: 'live',                  // or null
-}
+The download button appears once `public/robert-hartings-lebenslauf.pdf` exists. The repository is public: no private address, phone number or date of birth in the file.
+
+## Deployment
+
+Pushing to `main` deploys the Worker `hartings-dev` through Workers Builds. Pushing is publishing: only with Robert's explicit OK. Deploy command: `npx wrangler deploy`.
+
+**Until the domain has moved**, the site is only on its workers.dev address, with `noindex`. The build command points all links at that address:
+
+```bash
+node scripts/preview.mjs https://hartings-dev.<account>.workers.dev
 ```
+
+The old site stays on Cloudflare Pages with automatic deployments turned off, so a push changes nothing there.
+
+**Moving the domain:** change the build command to `npm run build` (live links), deploy, then detach hartings.dev from the Pages project and attach it to the Worker. To go back, attach it to Pages again. Afterwards check status codes, redirects and content on the live site.
