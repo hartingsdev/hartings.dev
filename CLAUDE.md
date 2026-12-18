@@ -56,14 +56,12 @@ The download button appears once `public/robert-hartings-lebenslauf.pdf` exists.
 
 ## Deployment
 
-Pushing to `main` deploys the Worker `hartings-dev` through Workers Builds. Pushing is publishing: only with Robert's explicit OK. Deploy command: `npx wrangler deploy`.
+Pushing to `main` deploys the Worker `hartings-dev` through Workers Builds and goes live on https://hartings.dev. Pushing is publishing: only with Robert's explicit OK. Build command `npm run build`, deploy command `npx wrangler deploy`. Afterwards check status codes, redirects and content on the live site.
 
-**Until the domain has moved**, the site is only on its workers.dev address, with `noindex`. The build command points all links at that address:
+The domain is attached to the Worker in the Cloudflare dashboard. The `workers.dev` address shows the same version with `noindex`. To build for a preview address with matching links:
 
 ```bash
-node scripts/preview.mjs https://hartings-dev.<account>.workers.dev
+node scripts/preview.mjs https://<name>.<account>.workers.dev
 ```
 
-The old site stays on Cloudflare Pages with automatic deployments turned off, so a push changes nothing there.
-
-**Moving the domain:** change the build command to `npm run build` (live links), deploy, then detach hartings.dev from the Pages project and attach it to the Worker. To go back, attach it to Pages again. Afterwards check status codes, redirects and content on the live site.
+The old site is still on Cloudflare Pages (project `hartings-dev`, deployments turned off) as a way back: detach hartings.dev from the Worker and attach it to the Pages project.

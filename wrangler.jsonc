@@ -12,6 +12,6 @@
     "not_found_handling": "none",
     "html_handling": "drop-trailing-slash"
   },
-  // Reachable on workers.dev for feedback until hartings.dev is moved over from Cloudflare Pages.
+  // hartings.dev is attached as a custom domain in the dashboard. workers.dev shows the same version with noindex.
   "workers_dev": true
 }
