@@ -63,5 +63,3 @@ The domain is attached to the Worker in the Cloudflare dashboard. The `workers.d
 ```bash
 node scripts/preview.mjs https://<name>.<account>.workers.dev
 ```
-
-The old site is still on Cloudflare Pages (project `hartings-dev`, deployments turned off) as a way back: detach hartings.dev from the Worker and attach it to the Pages project.
